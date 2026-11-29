@@ -25,7 +25,8 @@ details[open] .pl{transform:rotate(45deg)}
 .pc:active{transform:scale(.98)}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(31,42,36,.5);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;animation:fadeIn .25s both}
 .sh{animation:popIn .4s cubic-bezier(.2,.8,.2,1) both;overscroll-behavior:contain}
-.cta{position:sticky;bottom:0;z-index:2;margin:0 -28px -28px;padding:14px 28px calc(18px + env(safe-area-inset-bottom));background:#E4ECE3;box-shadow:0 -10px 20px -12px rgba(31,42,36,.25)}
+.shb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cta{flex:none;position:relative;z-index:2;padding:14px 28px calc(16px + env(safe-area-inset-bottom));background:#E4ECE3;box-shadow:0 -10px 20px -12px rgba(31,42,36,.25)}
 .ov.out{animation:fadeOut .22s both}.ov.out .sh{animation:popOut .22s both}
 .grab{display:none}
 .mb,.sb{display:none}
@@ -92,10 +93,11 @@ details[open] .pl{transform:rotate(45deg)}
 </a>
 </div>
 <div class="ov" id="ov" style="display:none">
-<div class="sh" role="dialog" aria-modal="true" aria-labelledby="sh-h" style="position: relative; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; background: #E4ECE3; color: #1F2A24; border-radius: 28px; padding: 32px 28px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div class="sh" role="dialog" aria-modal="true" aria-labelledby="sh-h" style="position: relative; width: 100%; max-width: 640px; max-height: 90vh; overflow: hidden; background: #E4ECE3; color: #1F2A24; border-radius: 28px; padding: 0; box-sizing: border-box; display: flex; flex-direction: column">
 <div class="grab" style="position: absolute; top: 10px; left: 50%; margin-left: -22px; width: 44px; height: 5px; border-radius: 3px; background: #9FB3A3"></div>
 <div style="position: absolute; right: 70px; top: -18px; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 150px; line-height: 1; color: #D0DCCF" aria-hidden="true" id="sh-num"></div>
 <button type="button" id="sh-x" aria-label="Close" style="position: absolute; z-index: 5; right: 16px; top: 16px; width: 44px; height: 44px; border-radius: 50%; border: none; background: #FFFFFF; color: #1F2A24; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="shb" style="padding: 32px 28px 20px; display: flex; flex-direction: column; gap: 20px">
 <div style="position: relative; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A4F2C; font-weight: 700; padding-right: 50px"><span id="sh-title"></span> · how I help</div>
 <h2 style="position: relative; margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(22px, 5vw, 28px); line-height: 1.2" id="sh-h"></h2>
 <div style="position: relative; display: flex; flex-direction: column; gap: 12px">
@@ -105,10 +107,11 @@ details[open] .pl{transform:rotate(45deg)}
 <div id="sh-tags" style="display:contents"></div>
 </div>
 <div style="position: relative; background: #FFFFFF; border-radius: 18px; padding: 16px 20px; font-size: 16px; line-height: 1.5"><span style="color: #9A4F2C; font-weight: 700">What you get: </span><span id="sh-res"></span></div>
-<div style="position: relative; font-size: 14px; color: #4F5750">First consultation is free · I reply on WhatsApp · no obligation.</div>
+</div>
 <div class="cta" style="display: flex; flex-wrap: wrap; gap: 10px">
 <a id="sh-wa" href="#" style="flex: 1 1 220px; text-align: center; background: #2F4A3C; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 16px 22px; border-radius: 999px; font-size: 16px">Book on WhatsApp</a>
 <a href="https://t.me/chuklovacademi" style="flex: 1 1 180px; text-align: center; border: 1.5px solid #2F4A3C; color: #2F4A3C; text-decoration: none; font-weight: 700; padding: 15px 20px; border-radius: 999px; font-size: 16px">Telegram</a>
+<div style="flex: 1 1 100%; text-align: center; font-size: 13px; color: #4F5750">First consultation is free · I reply on WhatsApp and Telegram · no obligation.</div>
 </div>
 </div>
 </div>
@@ -222,6 +225,7 @@ details[open] .pl{transform:rotate(45deg)}
 <a href="mailto:chuklovmassage@gmail.com" style="color: #1F2A24; text-decoration: none; display: inline-block; padding: 12px 0">chuklovmassage@gmail.com</a>
 </div>
 <div style="display: flex; gap: 20px">
+<a href="https://youtube.com/@chuklovmassage" style="display: inline-block; padding: 12px 0">YouTube</a>
 <a href="../" style="display: inline-block; padding: 12px 0">Русская версия</a>
 </div>
 </footer>
@@ -286,7 +290,7 @@ document.getElementById('sh-res').textContent=d.result;
 document.getElementById('sh-steps').innerHTML=d.steps.map(function(s,k){return '<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2F4A3C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">'+(k+1)+'</div><div style="font-size: 16px; line-height: 1.5; padding-top: 4px">'+esc(s)+'</div></div>';}).join('');
 document.getElementById('sh-tags').innerHTML=d.tags.map(function(x){return '<span style="border: 1px solid #9FB3A3; border-radius: 999px; padding: 6px 14px; font-size: 14px">'+esc(x)+'</span>';}).join('');
 document.getElementById('sh-wa').href='https://wa.me/66619832480?text='+encodeURIComponent('Hello Evgeny! I have an issue with: '+d.title.toLowerCase()+'. I would like to book a free consultation.');
-ov.classList.remove('out'); ov.style.display='flex'; ov.querySelector('.sh').scrollTop=0;
+ov.classList.remove('out'); ov.style.display='flex'; ov.querySelector('.shb').scrollTop=0;
 document.body.style.overflow='hidden'; if(bar)bar.classList.add('hide');
 document.getElementById('sh-x').focus();
 }
